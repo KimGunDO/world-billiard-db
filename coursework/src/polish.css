@@ -1,0 +1,19 @@
+
+/* Shared spacing and readable touch targets across management and tablet views. */
+.app-shell .section-heading>.inline{flex-shrink:0;gap:8px}
+.app-shell .data-table .text-btn,.app-shell .member-actions button{min-height:40px;padding:8px 10px;white-space:nowrap}
+.app-shell .card-panel-tabs button{min-height:40px}
+.app-shell .table-order-actions button{white-space:nowrap}
+.app-shell .member-metrics span{min-height:36px;display:block}
+.app-shell .section-heading h2,.app-shell .section-heading h3{word-break:keep-all}
+.app-shell .mobile-menu{min-width:44px;min-height:44px}
+@media(max-width:700px){
+ .app-shell .table-order-alert{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px 12px;padding:16px}
+ .app-shell .table-order-alert>svg{align-self:start;margin-top:2px}
+ .app-shell .table-order-alert button{grid-column:2;margin:0;justify-self:start;min-height:36px}
+ .app-shell .table-order-alert b{font-size:14px}.app-shell .table-order-alert p{font-size:12px}
+ .app-shell .section-heading>.inline{flex-wrap:wrap;max-width:100%}
+ .app-shell .member-metrics span{min-height:42px;font-size:11px}
+ .app-shell .data-table .inline{gap:4px}
+ .tablet-light .product-add{font-size:12px;white-space:nowrap;padding:8px}
+}

@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createPairCodes} from '../coursework/functions/billiard/pair-codes.mjs';
+test('batch pairing returns unique per-table ten-minute one-time credentials with stored hashes',async()=>{const codes=await createPairCodes([1,2,1],[{table_id:1},{table_id:2}],0);assert.equal(codes.length,2);assert.equal(new Set(codes.map(c=>c.code)).size,2);for(const c of codes){assert.match(c.code,/^[A-F0-9]{16}$/);assert.match(c.code_hash,/^[a-f0-9]{64}$/);assert.equal(Date.parse(c.expires_at),600000);assert.notEqual(c.code_hash,c.code);}});
+test('invalid selections fail before code creation',async()=>{for(const ids of [[],[3],['1'],[1.2],null])await assert.rejects(()=>createPairCodes(ids,[{table_id:1}]),/당구대/);});

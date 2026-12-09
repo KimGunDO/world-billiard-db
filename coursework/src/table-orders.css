@@ -1,0 +1,53 @@
+
+.app-shell .table-order-alert{display:flex;align-items:center;gap:14px;background:#fff7e9;border:1px solid #f1d29a;border-radius:12px;padding:18px 22px;margin:20px 0;color:#805516}
+.app-shell .table-order-alert b{font-size:16px}.app-shell .table-order-alert p{font-size:13px;margin:5px 0 0}.app-shell .table-order-alert button{margin-left:auto}
+.app-shell .table-card.has-orders{border:2px solid #dfa843;box-shadow:0 4px 20px #c4831112}
+.app-shell .table-order-badge{display:flex;align-items:center;gap:7px;padding:10px 12px;margin-top:14px;background:#fff4db;color:#83570c;border-radius:8px;font-size:12px;font-weight:600}
+.app-shell .table-orders{margin-top:18px;border-top:1px solid #e3e7ee;padding-top:14px}
+.app-shell .table-order-item{padding:14px;background:#f8faff;border:1px solid #e0e7f2;border-radius:10px;margin-bottom:10px}
+.app-shell .table-order-item header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#344660;font-size:12px}
+.app-shell .table-order-item header b{display:flex;align-items:center;gap:5px}.app-shell .table-order-item header span{color:#9a660a}
+.app-shell .table-order-item ul{list-style:none;margin:14px 0;padding:0}.app-shell .table-order-item li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}.app-shell .table-order-item li span{overflow-wrap:anywhere}.app-shell .table-order-item li b{white-space:nowrap}
+.app-shell .order-line-total{display:flex;justify-content:space-between;color:#65748b;font-size:12px;margin-bottom:14px}.app-shell .order-line-total strong{color:#24344c}
+.app-shell .table-order-actions{display:flex;gap:8px}.app-shell .table-order-actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;background:white;border:1px solid #dce4f0;border-radius:8px;color:#526580;font-size:13px}
+.app-shell .table-order-actions button:last-child{background:#254ce9;color:white;border-color:#254ce9}.app-shell .table-order-actions button:disabled{opacity:.5;cursor:default}
+@media(max-width:650px){.app-shell .table-order-alert{flex-wrap:wrap}.app-shell .table-order-alert button{margin-left:36px}}
+
+.app-shell .table-order-actions .cancel-table-order{color:#a13e4b;border-color:#ead0d5;background:#fff8f9}
+/* Explicitly enabled by the operator; the visible toggle pauses all balls. */
+
+.app-shell .table-grid{align-items:start}
+.app-shell .table-card{align-self:start}
+.app-shell .table-orders{max-height:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:5px}
+.app-shell .table-orders:focus-visible{outline:2px solid #254ce9;outline-offset:3px}
+.app-shell .felt i{animation:none!important;transition:none!important}
+
+.app-shell .table-card-panel{margin-top:16px}
+.app-shell .card-panel-tabs{display:flex;gap:5px;background:#f0f3f8;border-radius:8px;padding:4px}
+.app-shell .card-panel-tabs button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:34px;padding:5px 8px;background:transparent;border-radius:6px;font-size:12px;color:#6b788d}
+.app-shell .card-panel-tabs button[aria-selected=true]{background:white;color:#254ce9;box-shadow:0 1px 4px #18365a12}
+.app-shell .card-panel-tabs button.pending-tab{color:#a55f08;background:#fff0d2}
+.app-shell .card-panel-tabs button.pending-tab[aria-selected=true]{background:#ffedd0;color:#8e5107}
+.app-shell .card-panel-content{height:244px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;padding:8px 0 4px}
+.app-shell .card-panel-content .table-orders{max-height:none;overflow:visible;border:0;margin:0;padding:4px 0;scrollbar-gutter:auto}
+.app-shell .card-panel-content .table-order-item{padding:12px;margin:0 0 8px}
+.app-shell .card-panel-content .felt{margin:14px 8px;height:78px}
+.app-shell .card-panel-content .idle-line{margin:15px 0;min-height:0}
+.app-shell .card-panel-content .timer{margin:10px 0}
+.app-shell .card-no-orders{text-align:center;color:#7c899a;font-size:13px;padding:64px 8px}
+.app-shell .card-panel-tabs button:focus-visible,.app-shell .card-panel-content:focus-visible{outline:2px solid #8aa6ff;outline-offset:2px}
+
+.app-shell .table-card{border-width:1px}
+.app-shell .table-card.has-orders{border-width:1px;box-shadow:0 0 0 1px #dfa843}
+.app-shell .table-card .card-buttons,.app-shell .table-card>.button.start{margin-top:12px;height:44px;min-height:44px;flex-shrink:0}
+.app-shell .table-card .card-buttons .button{min-height:44px}
+.app-shell .table-card>.tablet-link{margin-top:12px;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.app-shell .table-card>.score-summary{height:40px;min-height:40px;margin:12px 0 0;font-size:12px;line-height:20px;overflow:auto;overflow-wrap:anywhere}
+
+/* Fill the shared tab area rather than leaving a short order floating above it. */
+.app-shell .card-panel-content .table-orders{min-height:100%;display:flex;flex-direction:column;gap:8px;padding:0}
+.app-shell .card-panel-content .table-order-item{display:flex;flex-direction:column;min-height:232px;flex-shrink:0;margin:0;padding:14px}
+.app-shell .card-panel-content .table-order-item:only-child{flex:1}
+.app-shell .card-panel-content .table-order-item ul{flex:1;margin:16px 0}
+.app-shell .card-panel-content .table-order-actions{margin-top:auto}
+.app-shell .card-panel-content .table-order-actions button{min-width:0}
