@@ -6,7 +6,14 @@
 
 - 시연 사이트: https://gptzzangzzang.vercel.app
 - 관리자 및 태블릿은 인증 후 접근합니다. 공개 소스 저장소가 매장 데이터 접근 권한을 제공하지 않습니다.
-- 제출본은 2026-12-09 기준 소스 스냅샷입니다. 운영 연결값을 환경변수로 바꾸었으며 기존 운영 서비스는 변경하지 않았습니다.
+- 제출본은 2026-12-09 기준 소스 스냅샷입니다. 운영 연결값을 환경변수로 바꾸었으며 기존 운영 서비스는 변경하지 않았습니다. 제출 안내는 2026-12-14에 정리했습니다.
+
+## 교수님께 드리는 확인 안내
+
+1. 화면 시연은 위 시연 사이트를 이용합니다. 관리자 화면은 지정된 계정 인증이 필요합니다.
+2. 최신 웹앱은 `coursework/src/`, 서버 업무 로직은 `coursework/functions/billiard/`, PostgreSQL 설계는 `coursework/database/`에서 확인합니다.
+3. 직접 실행하려면 아래 설정을 완료해야 합니다. 운영 비밀값과 실제 회원·거래 데이터는 제출하지 않았습니다.
+4. 루트의 `app/`, `lib/`, `worker/`, `drizzle/`와 루트 `package.json`은 초기 개발본입니다. 루트에서 웹앱을 실행하지 말고 `coursework/`를 사용하세요. 초기 개발본은 과거 구현과 테스트 의존성을 보존한 참고 자료입니다.
 
 ## 네 가지 업무 기능
 
@@ -43,7 +50,9 @@ npm ci
 npm run dev
 ```
 
-개발 주소: http://127.0.0.1:5174
+로컬 실행 주소: http://127.0.0.1:5174
+
+이 주소는 인터넷에 공개된 시연 주소가 아닙니다. `127.0.0.1`은 접속하는 사람 자신의 PC를 뜻하므로, 설정 후 `npm run dev`를 실행한 PC에서만 열립니다. 포트가 사용 중이면 실행 화면에 표시된 실제 주소를 확인하세요. 설치 없이 확인하려면 위 시연 사이트를 이용합니다.
 
 ```sh
 npm run build
@@ -54,7 +63,7 @@ npm run build
 ## Supabase 구성
 
 1. 새 Supabase 프로젝트에서 `coursework/database/schema.sql`을 실행합니다.
-2. `runtime.sql`의 `admin@example.com`을 본인 관리자 이메일로 바꾼 뒤 실행합니다.
+2. `runtime.sql`의 `admin@example.com`을 본인이 수신할 수 있는 관리자 이메일(소문자)로 바꾼 뒤 실행합니다. `.env.local`의 `VITE_ADMIN_EMAIL`에도 동일한 이메일을 입력합니다. `admin@example.com`은 예시이며 실제 로그인 계정이 아닙니다.
 3. `schema.sql`에는 기본요금과 주문 상태 변경이 이미 포함되어 있습니다. `base-fee.sql`, `order-processing.sql`은 이전 버전용 변경 파일이므로 새 DB에 중복 적용하지 않습니다.
 4. `coursework/functions/billiard/`를 Supabase 프로젝트의 `supabase/functions/billiard/`로 복사하여 배포합니다. 함수는 요청 JWT를 직접 검증하므로 배포 시 `--no-verify-jwt`를 사용합니다. 이 옵션만 보고 인증 검증 코드를 제거하면 안 됩니다.
 5. Supabase가 Edge Function에 제공하는 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`를 서버에서 사용합니다. 실제 값을 저장소에 넣지 않습니다.
@@ -91,4 +100,4 @@ node --test tests/*.test.mjs
 
 ## 초기 개발본 주의
 
-루트의 초기 개발본은 보존 자료입니다. 의존성 검사에서 치명적 3건을 포함한 35건이 발견되어 실행·배포를 권장하지 않습니다. 현재 앱인 `coursework/`의 의존성 검사 결과는 0건입니다. 자세한 공개 범위와 검사 결과는 [SECURITY.md](SECURITY.md)를 참고하세요.
+루트의 초기 개발본은 보존 자료입니다. 의존성 검사에서 치명적 3건을 포함한 35건이 발견되어 실행·배포를 권장하지 않습니다. 현재 앱인 `coursework/`의 2026-12-14 의존성 재검사 결과는 0건입니다. 자세한 공개 범위와 검사 결과는 [SECURITY.md](SECURITY.md)를 참고하세요.

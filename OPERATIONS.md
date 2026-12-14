@@ -1,3 +1,7 @@
+> **초기 개발본 보존 문서 — 현재 앱의 사용 안내가 아닙니다.**
+> 아래 내용은 Sites/Cloudflare 시절 기록입니다. 당시 로그인·요금·실시간 방식과 미구현 항목은 현재 버전과 다릅니다. 현재 앱은 Vercel + Supabase로 구성되며, 관리자 이메일 인증과 태블릿 연결 코드를 사용합니다.
+> 최신 실행 방법은 [README.md](README.md), 업무·태블릿 시연 순서는 [coursework/README.md](coursework/README.md)를 확인하세요.
+
 # 월드당구장 운영 웹앱
 
 ## 첫 사용

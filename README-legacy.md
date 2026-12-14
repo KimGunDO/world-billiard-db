@@ -1,3 +1,5 @@
+> **초기 개발 환경 참고 문서입니다. 현재 앱 실행에는 사용하지 않습니다.** 최신 제출본의 실행 방법은 [README.md](README.md)를 확인하세요.
+
 # vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
